@@ -16,6 +16,13 @@
 - [Source code and README](https://github.com/Harshit-Kandoi/pixel-buddy): MIT licensed
 - [Privacy policy](https://pixelbuddy.harshitkandoi.in/privacy.html)
 
+## Guides
+- [Break reminder](https://pixelbuddy.harshitkandoi.in/break-reminder.html): free break reminder for Chrome and desktop
+- [Water reminder](https://pixelbuddy.harshitkandoi.in/water-reminder.html): interval reminders and one-tap logging
+- [The 20-20-20 rule](https://pixelbuddy.harshitkandoi.in/20-20-20-rule.html): eye-strain habit and a guided reminder
+- [Pomodoro break timer](https://pixelbuddy.harshitkandoi.in/pomodoro-break-timer.html): 25/5, 55/5, 90/10 presets
+- [Comparison with Stretchly, Workrave and others](https://pixelbuddy.harshitkandoi.in/alternatives.html)
+
 ## Notes
 - Desktop builds are not signed with a paid certificate yet; macOS and Windows show a one-time warning on first launch.
 - Created by Harshit Kandoi.
