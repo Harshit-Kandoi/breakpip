@@ -50,3 +50,7 @@ website/.openai/*.local.json
 
 # Built by scripts/build-mac-helper.sh from native/mac/mic-in-use.swift
 resources/mac/
+
+# Local AI skills / MCP config
+.claude/skills/
+.mcp.json
