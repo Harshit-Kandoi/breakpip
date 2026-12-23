@@ -6,7 +6,7 @@
   "stage": "live",
   "stack": ["Electron", "React", "TypeScript"],
   "platforms": ["Windows", "macOS", "Linux", "Chrome"],
-  "url": "https://pixelbuddy.harshitkandoi.in",
+  "url": "https://breakpip.harshitkandoi.in",
   "cta": "Download",
   "updates": [
     {

@@ -11,6 +11,13 @@
 [build.environment]
   NPM_FLAGS = "--ignore-scripts"
 
+# The old address moved for good.
+[[redirects]]
+  from = "https://pixelbuddy.harshitkandoi.in/*"
+  to = "https://breakpip.harshitkandoi.in/:splat"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
