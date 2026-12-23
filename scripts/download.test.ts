@@ -15,7 +15,7 @@ describe('Bash release download', () => {
         const filename = 'pixel-buddy-1.0.0-linux-x64.AppImage';
         const data = 'fixture installer';
         const sha = createHash('sha256').update(valid ? data : 'different content').digest('hex');
-        const url = 'https://github.com/Harshit-Kandoi/pixel-buddy/releases/download/v1.0.0/';
+        const url = 'https://github.com/Harshit-Kandoi/breakpip/releases/download/v1.0.0/';
         writeFileSync(join(dir, 'release.json'), JSON.stringify({ assets: [filename, 'SHA256SUMS'].map(name => ({ name, state: 'uploaded', browser_download_url: url + name })) }));
         writeFileSync(join(dir, 'installer'), data);
         writeFileSync(join(dir, 'sums'), `${sha}  ${filename}\n`);

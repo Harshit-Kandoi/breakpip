@@ -17,8 +17,8 @@
 ## Links
 - [Website](https://breakpip.harshitkandoi.in/): overview, downloads, FAQ
 - [Chrome Web Store](https://chromewebstore.google.com/detail/pixel-buddy/ikggibbkgbebflafmlaihlmdpibpdggc): browser extension (also works in Microsoft Edge)
-- [GitHub Releases](https://github.com/Harshit-Kandoi/pixel-buddy/releases): Windows .exe, macOS .dmg (Apple silicon and Intel), Linux AppImage and .deb
-- [Source code and README](https://github.com/Harshit-Kandoi/pixel-buddy): MIT licensed
+- [GitHub Releases](https://github.com/Harshit-Kandoi/breakpip/releases): Windows .exe, macOS .dmg (Apple silicon and Intel), Linux AppImage and .deb
+- [Source code and README](https://github.com/Harshit-Kandoi/breakpip): MIT licensed
 - [Privacy policy](https://breakpip.harshitkandoi.in/privacy.html)
 
 ## Guides

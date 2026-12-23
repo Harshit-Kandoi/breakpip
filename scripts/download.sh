@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Download a released desktop installer. Requires curl and Python 3.
 set -euo pipefail
-repo='Harshit-Kandoi/pixel-buddy'
+repo='Harshit-Kandoi/breakpip'
 platform='auto'
 outdir='.'
 usage() {
@@ -54,7 +54,7 @@ if len(selected) != 1 or len(checksums) != 1:
     sys.exit('This release has no matching installer or SHA256SUMS. Please check GitHub Releases.')
 for key, asset in [('installer', selected[0]), ('checksums', checksums[0])]:
     url = asset.get('browser_download_url', '')
-    if not url.startswith('https://github.com/Harshit-Kandoi/pixel-buddy/releases/download/'):
+    if not url.startswith('https://github.com/Harshit-Kandoi/breakpip/releases/download/'):
         sys.exit('Unexpected download URL in release.')
     pathlib.Path(destination, key + '.url').write_text(url)
 name = selected[0]['name']

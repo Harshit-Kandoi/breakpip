@@ -1,10 +1,10 @@
 # Breakpip — download the latest Windows installer and verify its SHA-256 checksum.
-# Usage (PowerShell):  irm https://raw.githubusercontent.com/Harshit-Kandoi/pixel-buddy/main/scripts/download.ps1 | iex
+# Usage (PowerShell):  irm https://raw.githubusercontent.com/Harshit-Kandoi/breakpip/main/scripts/download.ps1 | iex
 # Saves the installer to your Downloads folder. It does not run it.
 & {
   $ErrorActionPreference = 'Stop'
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-  $repo = 'Harshit-Kandoi/pixel-buddy'
+  $repo = 'Harshit-Kandoi/breakpip'
   $prefix = "https://github.com/$repo/releases/download/"
   $outDir = if ($env:PIXEL_BUDDY_OUT) { $env:PIXEL_BUDDY_OUT } else { Join-Path $env:USERPROFILE 'Downloads' }
 
