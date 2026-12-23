@@ -4,4 +4,4 @@ export const CHROME_REVIEW_URL = `${CHROME_STORE_URL}/reviews`;
 // Paste the Microsoft Edge Add-ons listing URL here once it's published; until then Edge users'
 // "Rate" button opens the Chrome Web Store reviews, where they installed it from.
 export const EDGE_ADDONS_URL = '';
-export const GITHUB_URL = 'https://github.com/Harshit-Kandoi/pixel-buddy';
+export const GITHUB_URL = 'https://github.com/Harshit-Kandoi/breakpip';

@@ -106,4 +106,4 @@ The site also has an owner-private Sites project reserved in `website/.openai/ho
 
 ## 5. Share
 
-Share the verified public website link or `https://github.com/Harshit-Kandoi/pixel-buddy/releases`. Visitors can choose their device without giving an email address. The project is MIT licensed; include `LICENSE` when redistributing source or binaries.
+Share the verified public website link or `https://github.com/Harshit-Kandoi/breakpip/releases`. Visitors can choose their device without giving an email address. The project is MIT licensed; include `LICENSE` when redistributing source or binaries.

@@ -34,7 +34,7 @@ jobs:
   version:
     # Only the original repository releases (forks copy this workflow; a fork's main must not
     # tag and publish releases). Standard runners are free for public repositories only.
-    if: github.repository == 'Harshit-Kandoi/pixel-buddy' && github.event.repository.private == false && !contains(github.event.head_commit.message, '[skip release]')
+    if: github.repository == 'Harshit-Kandoi/breakpip' && github.event.repository.private == false && !contains(github.event.head_commit.message, '[skip release]')
     runs-on: ubuntu-22.04
     timeout-minutes: 15
     permissions:

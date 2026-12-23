@@ -20,7 +20,7 @@ describe('identifiers kept across the rename', () => {
     const builder = read('electron-builder.yml');
     expect(builder).toContain('appId: com.pixelbuddy.desktop');
     expect(builder).toContain('executableName: pixel-buddy');
-    expect(builder).toContain('repo: pixel-buddy');
+    expect(builder).toContain('repo: breakpip');
     expect(builder.match(/artifactName: pixel-buddy-/g)).toHaveLength(4);
     expect(read('src/main/app.ts')).toContain("setAppUserModelId('com.pixelbuddy')");
   });

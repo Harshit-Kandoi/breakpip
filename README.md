@@ -1,6 +1,6 @@
 # Breakpip
 
-Formerly Pixel Buddy. Installer file names, the repository and the website address still use `pixel-buddy` / `pixelbuddy`, so existing links keep working.
+Website: https://breakpip.harshitkandoi.in. Formerly Pixel Buddy: installer file names still use `pixel-buddy`, so existing downloads and updates keep working.
 
 A free companion for a kinder workday, as a desktop app and a Chrome extension. Breakpip stays near the corner of your screen, leads you through short breaks, and helps you remember your water. No signup or subscription. MIT licensed and free to share.
 
@@ -8,7 +8,7 @@ A free companion for a kinder workday, as a desktop app and a Chrome extension. 
 
 ## Get Breakpip
 
-Get the browser extension on the [Chrome Web Store](https://chromewebstore.google.com/detail/pixel-buddy/ikggibbkgbebflafmlaihlmdpibpdggc), or download a desktop installer from [GitHub Releases](https://github.com/Harshit-Kandoi/pixel-buddy/releases). The promotional website discovers the latest **published** release and shows direct links only for files that exist.
+Get the browser extension on the [Chrome Web Store](https://chromewebstore.google.com/detail/pixel-buddy/ikggibbkgbebflafmlaihlmdpibpdggc), or download a desktop installer from [GitHub Releases](https://github.com/Harshit-Kandoi/breakpip/releases). The promotional website discovers the latest **published** release and shows direct links only for files that exist.
 
 | Device | Installer |
 | --- | --- |
@@ -22,7 +22,7 @@ Desktop installers only; this project does not produce an Android APK.
 After the downloader is pushed to `main`, you can download from Bash:
 
 ```bash
-curl -fsSLo pixel-buddy-download.sh https://raw.githubusercontent.com/Harshit-Kandoi/pixel-buddy/main/scripts/download.sh
+curl -fsSLo pixel-buddy-download.sh https://raw.githubusercontent.com/Harshit-Kandoi/breakpip/main/scripts/download.sh
 bash pixel-buddy-download.sh
 ```
 
@@ -157,6 +157,6 @@ Netlify installs npm dependencies with `--ignore-scripts`, skipping the Electron
 
 ## Share the freebie
 
-Share the website, the [Chrome Web Store listing](https://chromewebstore.google.com/detail/pixel-buddy/ikggibbkgbebflafmlaihlmdpibpdggc), or [GitHub Releases](https://github.com/Harshit-Kandoi/pixel-buddy/releases). Releases happen on their own when you merge (see [Releases](#releases)); `.github/workflows/website.yml` deploys the promotional site to GitHub Pages once Pages is enabled for GitHub Actions.
+Share the website, the [Chrome Web Store listing](https://chromewebstore.google.com/detail/pixel-buddy/ikggibbkgbebflafmlaihlmdpibpdggc), or [GitHub Releases](https://github.com/Harshit-Kandoi/breakpip/releases). Releases happen on their own when you merge (see [Releases](#releases)); `.github/workflows/website.yml` deploys the promotional site to GitHub Pages once Pages is enabled for GitHub Actions.
 
 Built with Electron, React, TypeScript, and electron-builder. Licensed under [MIT](LICENSE).

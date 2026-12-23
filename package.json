@@ -4,7 +4,7 @@
   "description": "A free desktop companion with gentle break and hydration reminders.",
   "main": "./out/main/index.js",
   "author": "Harshit Kandoi",
-  "homepage": "https://github.com/Harshit-Kandoi/pixel-buddy",
+  "homepage": "https://github.com/Harshit-Kandoi/breakpip",
   "scripts": {
     "format": "prettier --write .",
     "lint": "eslint --cache .",

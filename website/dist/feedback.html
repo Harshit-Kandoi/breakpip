@@ -77,10 +77,10 @@
 
 <div id="thanks" class="thanks hidden" role="status">
 <p><strong>Thank you!</strong> Your feedback was sent. 💚</p>
-<p class="muted">Enjoying the buddy? A <a href="https://chromewebstore.google.com/detail/pixel-buddy/ikggibbkgbebflafmlaihlmdpibpdggc/reviews">review on the Chrome Web Store</a> or a <a href="https://github.com/Harshit-Kandoi/pixel-buddy">star on GitHub</a> helps other people find it.</p>
+<p class="muted">Enjoying the buddy? A <a href="https://chromewebstore.google.com/detail/pixel-buddy/ikggibbkgbebflafmlaihlmdpibpdggc/reviews">review on the Chrome Web Store</a> or a <a href="https://github.com/Harshit-Kandoi/breakpip">star on GitHub</a> helps other people find it.</p>
 </div>
 </main>
-<footer class="wrap"><a class="brand" href="index.html">breakpip.</a><span>Made for a little more balance. Free to share.</span><a href="https://github.com/Harshit-Kandoi/pixel-buddy">Made by Harshit Kandoi ↗</a></footer>
+<footer class="wrap"><a class="brand" href="index.html">breakpip.</a><span>Made for a little more balance. Free to share.</span><a href="https://github.com/Harshit-Kandoi/breakpip">Made by Harshit Kandoi ↗</a></footer>
 <script>
 // The app opens this page with ?rating=<stars>&p=<platform>&v=<version> when it can't send by itself.
 const params = new URLSearchParams(location.search);
@@ -114,7 +114,7 @@ form.addEventListener('submit', async (event) => {
     done();
   } catch {
     // Not served by Netlify (e.g. a local preview): say so instead of pretending it was sent.
-    thanks.innerHTML = '<p><strong>Thanks!</strong> This copy of the site can\'t receive answers. You can <a href="https://github.com/Harshit-Kandoi/pixel-buddy/issues">tell us on GitHub</a> instead.</p>';
+    thanks.innerHTML = '<p><strong>Thanks!</strong> This copy of the site can\'t receive answers. You can <a href="https://github.com/Harshit-Kandoi/breakpip/issues">tell us on GitHub</a> instead.</p>';
     done();
   }
 });

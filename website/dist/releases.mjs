@@ -1,4 +1,4 @@
-export const repository = 'Harshit-Kandoi/pixel-buddy';
+export const repository = 'Harshit-Kandoi/breakpip';
 export const releasesUrl = `https://github.com/${repository}/releases`;
 export function groupAssets(assets = []) {
   const groups = { windows: [], mac: [], linux: [] };

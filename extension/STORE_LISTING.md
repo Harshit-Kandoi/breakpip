@@ -74,7 +74,7 @@ Great for remote workers, developers, students, and anyone who forgets to look a
 
 The screenshots show the real app UI (zoomed 1.4× so it reads in store thumbnails) on an invented demo page, with a caption band. Regenerate them with `npm run ext:screenshots` (scenes in `store-assets/src/shots/`); the tiles are rendered from `store-assets/src/promo.html` (`?size=small` or `?size=marquee`).
 
-**Homepage URL:** https://breakpip.harshitkandoi.in/ **Support URL:** https://github.com/Harshit-Kandoi/pixel-buddy/issues
+**Homepage URL:** https://breakpip.harshitkandoi.in/ **Support URL:** https://github.com/Harshit-Kandoi/breakpip/issues
 
 ## Privacy practices
 
@@ -108,7 +108,7 @@ Live at https://chromewebstore.google.com/detail/pixel-buddy/ikggibbkgbebflafmla
 
 ## Releasing an update
 
-Merging to `main` builds, tests, and versions the extension automatically, and attaches `pixel-buddy-extension-<version>.zip` to that version's [GitHub release](https://github.com/Harshit-Kandoi/pixel-buddy/releases). Then:
+Merging to `main` builds, tests, and versions the extension automatically, and attaches `pixel-buddy-extension-<version>.zip` to that version's [GitHub release](https://github.com/Harshit-Kandoi/breakpip/releases). Then:
 
 1. Download the zip from the release.
 2. Dashboard → Breakpip → **Package** → **Upload new package** → choose the zip → **Submit for review**.

@@ -47,5 +47,5 @@ npmRebuild: true
 publish:
   provider: github
   owner: Harshit-Kandoi
-  repo: pixel-buddy
+  repo: breakpip
   releaseType: draft
