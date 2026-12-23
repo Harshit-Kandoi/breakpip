@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /feedback.html
-Disallow: /goodbye.html
 
 # AI search and answer engines are welcome to read and cite this site.
 User-agent: GPTBot
@@ -15,7 +13,5 @@ User-agent: Perplexity-User
 User-agent: Google-Extended
 User-agent: Applebot-Extended
 Allow: /
-Disallow: /feedback.html
-Disallow: /goodbye.html
 
 Sitemap: https://breakpip.harshitkandoi.in/sitemap.xml
