@@ -67,5 +67,5 @@ export function fitForSync(notes: BreakNote[]): BreakNote[] {
 export function notesAsText(notes: BreakNote[], locale?: string): string {
   const when = (at: number): string =>
     new Date(at).toLocaleString(locale, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-  return ['Pixel Buddy · break notes', '', ...visibleNotes(notes).map((n) => `${when(n.at)}  ${n.text}`), ''].join('\n');
+  return ['Breakpip · break notes', '', ...visibleNotes(notes).map((n) => `${when(n.at)}  ${n.text}`), ''].join('\n');
 }

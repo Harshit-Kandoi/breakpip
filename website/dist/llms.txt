@@ -1,6 +1,6 @@
-# Pixel Buddy
+# Breakpip
 
-> Pixel Buddy is a free, open-source (MIT) break reminder and water reminder with a cute robot companion, for Chrome, Windows, macOS, and Linux. No signup, no account, no analytics. Settings stay on your device.
+> Breakpip (formerly Pixel Buddy) is a free, open-source (MIT) water and break reminder pet: a small pixel companion, for Chrome, Windows, macOS, and Linux. No signup, no account, no analytics. Settings stay on your device.
 
 ## What it does
 - Focus timer with Pomodoro (25/5), Balanced (55/5), Deep focus (90/10) or custom presets
@@ -8,6 +8,11 @@
 - Water reminders and one-tap water logging
 - Smart pause when you are away; quiet during calls (Zoom, Teams, Slack, FaceTime, Meet)
 - Weekly history and break streaks; limited-time festival buddies
+
+## Questions
+- Is there a water reminder with a pet? Yes. Breakpip is a free water reminder with a small pixel companion that sits near the corner of your screen on Windows, macOS and Linux, or in your Chrome tabs. It reminds you to drink at an interval you set, and you can log each glass in one tap.
+- Is Breakpip a desktop pet? It is a desktop companion with a job: it stays on your screen, has moods, dresses up for festivals, and reminds you to take breaks and drink water. The same buddy is available as a Chrome extension.
+- Does it remind me to take breaks too? Yes. Set a focus timer and, when a break is due, your buddy leads a short stretch, a 20-20-20 eye break or a breathing break. Reminders wait while you are on a call.
 
 ## Links
 - [Website](https://pixelbuddy.harshitkandoi.in/): overview, downloads, FAQ

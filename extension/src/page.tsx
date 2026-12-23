@@ -84,7 +84,7 @@ installApi(PORT_PAGE, {
     layout();
     void chrome.storage.local.set({ [KEY_POSITION]: position });
   },
-  // "Turn off Pixel Buddy" in settings: the master switch (turn it back on from the toolbar).
+  // "Turn off Breakpip" in settings: the master switch (turn it back on from the toolbar).
   quit: () => { void chrome.storage.local.set({ [KEY_ENABLED]: false }); },
 }, { onlyWhileVisible: true });
 

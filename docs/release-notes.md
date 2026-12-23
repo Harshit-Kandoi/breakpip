@@ -1,5 +1,7 @@
 Free desktop companion for Windows x64, macOS Apple silicon/Intel, and Linux x64.
 
+**Pixel Buddy is now Breakpip.** Your settings carry over. On Windows and Linux, install over the old version. On macOS, Breakpip installs as a new app: quit and delete `Pixel Buddy.app`, and allow Accessibility and Open at Login again if macOS asks.
+
 Download the installer for your device and `SHA256SUMS`. See the repository's `docs/releasing.md` for verification commands.
 
 These releases have no trusted publisher signature or Apple notarization. macOS may report that Apple cannot verify the developer or check the app for malware. Windows may show Unknown publisher or SmartScreen warnings; restrictive policies may block it. Checksums verify the downloaded bytes, not publisher identity or safety. Do not disable operating-system security protections.

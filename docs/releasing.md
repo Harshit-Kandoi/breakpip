@@ -1,4 +1,4 @@
-# Publishing the Pixel Buddy freebie
+# Publishing the Breakpip freebie
 
 The source contains the app improvements, promotional website, a desktop build workflow, and a verified Bash downloader. No GitHub release or public website is created by editing these files locally.
 

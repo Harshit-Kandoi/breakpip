@@ -67,7 +67,7 @@ export const Feedback: React.FC<FeedbackProps> = ({ settings, onSave, initialRat
     <div className="dashboard-stats-card feedback-card" id="feedback">
       <div className="stat-card-title">💬 Feedback</div>
       <p className="feedback-question">
-        {settings.feedbackSentAt && !rating ? 'Thanks for your feedback! Anything new to tell me?' : "How's Pixel Buddy for you?"}
+        {settings.feedbackSentAt && !rating ? 'Thanks for your feedback! Anything new to tell me?' : "How's Breakpip for you?"}
       </p>
       <div className="feedback-stars" role="radiogroup" aria-label="Your rating" onMouseLeave={() => setHover(0)}>
         {[1, 2, 3, 4, 5].map((stars) => (

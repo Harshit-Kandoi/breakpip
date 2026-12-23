@@ -1,10 +1,12 @@
-# Pixel Buddy
+# Breakpip
 
-A free companion for a kinder workday, as a desktop app and a Chrome extension. Pixel Buddy stays near the corner of your screen, leads you through short breaks, and helps you remember your water. No signup or subscription. MIT licensed and free to share.
+Formerly Pixel Buddy. Installer file names, the repository and the website address still use `pixel-buddy` / `pixelbuddy`, so existing links keep working.
 
-![Pixel Buddy promotional website](docs/website-preview.jpg)
+A free companion for a kinder workday, as a desktop app and a Chrome extension. Breakpip stays near the corner of your screen, leads you through short breaks, and helps you remember your water. No signup or subscription. MIT licensed and free to share.
 
-## Get Pixel Buddy
+![Breakpip promotional website](docs/website-preview.jpg)
+
+## Get Breakpip
 
 Get the browser extension on the [Chrome Web Store](https://chromewebstore.google.com/detail/pixel-buddy/ikggibbkgbebflafmlaihlmdpibpdggc), or download a desktop installer from [GitHub Releases](https://github.com/Harshit-Kandoi/pixel-buddy/releases). The promotional website discovers the latest **published** release and shows direct links only for files that exist.
 
@@ -32,12 +34,12 @@ These builds have no trusted publisher signature or Apple notarization. macOS Ga
 
 - Pick Pomodoro (25/5), Balanced (55/5), or Deep focus (90/10), or set your own durations.
 - Pause or resume reminders from the timer widget or system tray. Reset clears old cooldowns and starts fresh.
-- Use break reminders with snooze and skip controls. Smart monitoring pauses focus while away and resumes where you left off when you're back; playing video counts as being here (macOS notices any app playing video, Windows notices sound coming from the speakers, Linux asks media players over MPRIS; the Chrome extension notices videos in tabs on any system). During a break, a few seconds of steady typing or mousing means you're back and ends the break early; using Pixel Buddy itself (clicking it, settings) doesn't count.
+- Use break reminders with snooze and skip controls. Smart monitoring pauses focus while away and resumes where you left off when you're back; playing video counts as being here (macOS notices any app playing video, Windows notices sound coming from the speakers, Linux asks media players over MPRIS; the Chrome extension notices videos in tabs on any system). During a break, a few seconds of steady typing or mousing means you're back and ends the break early; using Breakpip itself (clicking it, settings) doesn't count.
 - Breaks are guided: the buddy leads a short stretch, a 20-20-20 eye refresh, or a breathing routine, and acts out each step.
 - Choose how long without input counts as away (**Settings → Away After**, 2–15 minutes; 5 by default). Away only pauses the focus timer; it doesn't reset it.
 - **Quiet during calls** holds break and water reminders until a call ends, and sitting still on a call doesn't count as being away. On Windows and macOS it notices any app using the microphone (Zoom, Teams, Slack, FaceTime, Meet in a browser); on macOS a tiny bundled helper (`native/mac/mic-in-use.swift`, built by `npm run build:mac`) asks Core Audio without ever opening the microphone, and falls back to spotting Zoom meetings if it can't run; the Chrome extension notices calls in any tab (Meet, Zoom, Teams, or any page using your camera or microphone).
 - **Break notes**: when a break is due, type what you were doing ("fixing the login bug, line 42") and press Enter to start the break. When you're back, the buddy shows it. **Dashboard → Break Notes** lists recent notes and exports them as a text file. In the extension, notes follow you to your other computers through Chrome sync (when it's on).
-- **Open at Login** (Settings or the tray menu) starts Pixel Buddy when you sign in; turn it off to open it yourself. On macOS, approve it once under System Settings → General → Login Items if asked.
+- **Open at Login** (Settings or the tray menu) starts Breakpip when you sign in; turn it off to open it yourself. On macOS, approve it once under System Settings → General → Login Items if asked.
 - The buddy has moods: 🎧 on a call, ✨ for a minute after a finished break, and 😪 (a little dimmer, a slower float) after you skip or snooze a break or focus for 90 minutes straight. Click the badge and the buddy says why; turn moods off with **Settings → Buddy Moods**.
 - Turn off smart monitoring to use regular timers. In that mode, mouse activity does not interrupt a break.
 - Track glasses of water and set your reminder interval. **Dashboard → + Add a glass** logs water you drank away from the computer. Daily counters reset at midnight, including when the app stays open.
@@ -48,10 +50,10 @@ These builds have no trusted publisher signature or Apple notarization. macOS Ga
 - Light on battery: after 20 seconds with nothing happening the buddy rests. It stops floating, festival outfits hold still, video avatars pause and animated GIFs hold their frame, with one gentle bob every 45 seconds. Reminders, breaks, clicks, and hovering over the buddy wake it. Measured on a MacBook, an idle resting buddy uses about 1–2% of one CPU core (classic, festival, or video avatar), down from 12% (classic) and 40% (festival). On battery power, the desktop app suggests a picture, GIF, or the classic buddy instead of a video.
 - For a see-through custom avatar, use a file with a real transparent background (or a green-screen video). Many "transparent" downloads have the checkerboard drawn into the picture; settings detect that and explain how to remove the background (macOS: right-click in Finder → Quick Actions → Remove Background; Windows 11: Paint → Remove background).
 - **Settings** opens with what the timers are doing right now: the countdown to your next break (or the break, snooze, or away time left), with **Pause**, **Reset**, **Break now**, and **+ glass** buttons. Handy with **Always On Screen** off, when the buddy only shows up for reminders.
-- **Feedback**: rate Pixel Buddy with stars at the bottom of Settings, pick what you like and what could be better, and add a note (and an email, only if you'd like a reply). It's sent to the website's Netlify form `feedback` only when you press Send. Four or five stars also offer a Chrome Web Store review (desktop: a GitHub star); everyone can send a note and everyone can review. After a few breaks the buddy asks once, "How am I doing?", and a tapped star opens this card.
+- **Feedback**: rate Breakpip with stars at the bottom of Settings, pick what you like and what could be better, and add a note (and an email, only if you'd like a reply). It's sent to the website's Netlify form `feedback` only when you press Send. Four or five stars also offer a Chrome Web Store review (desktop: a GitHub star); everyone can send a note and everyone can review. After a few breaks the buddy asks once, "How am I doing?", and a tapped star opens this card.
 - Preferences and personal media stay in the local app data directory. The app works without a network connection; the only request it makes is the feedback you choose to send.
 
-On macOS, optional smart monitoring uses Accessibility permission: **System Settings → Privacy & Security → Accessibility → Pixel Buddy**. Without permission, basic system idle detection is used. You can also disable monitoring entirely.
+On macOS, optional smart monitoring uses Accessibility permission: **System Settings → Privacy & Security → Accessibility → Breakpip**. Without permission, basic system idle detection is used. You can also disable monitoring entirely.
 
 ## Develop
 
@@ -84,9 +86,9 @@ Artifacts are written to `release/`. Mac packaging produces both Apple silicon a
 
 ## Chrome extension
 
-Pixel Buddy can also live in your browser tabs. The extension runs the same timer logic and interface as the desktop app: one shared timer for every tab, with the buddy in the corner of each page.
+Breakpip can also live in your browser tabs. The extension runs the same timer logic and interface as the desktop app: one shared timer for every tab, with the buddy in the corner of each page.
 
-**[Add Pixel Buddy to Chrome](https://chromewebstore.google.com/detail/pixel-buddy/ikggibbkgbebflafmlaihlmdpibpdggc)**, free on the Chrome Web Store.
+**[Add Breakpip to Chrome](https://chromewebstore.google.com/detail/pixel-buddy/ikggibbkgbebflafmlaihlmdpibpdggc)**, free on the Chrome Web Store.
 
 To build it from source:
 
@@ -106,7 +108,7 @@ It installs the build into a throwaway headless Chrome profile (your own profile
 
 - Everything in [Make yourself at home](#make-yourself-at-home) works here too, including guided breaks, festival buddies, water logging (also from the toolbar popup), and Share my day.
 - Drag the buddy anywhere; its position is shared across tabs. Clicks pass through the empty space around it.
-- The toolbar icon shows minutes until your next break. Its popup opens settings and stats, with three switches on top: **Pixel Buddy** on or off (off stops the timer, reminders, sounds and everything in your tabs, lets Chrome put the extension to sleep, and the badge says "off"), **Show in tabs** (reminders keep coming as notifications), and **On <this site>** to keep the buddy off one site. **Turn off Pixel Buddy** in settings flips the same master switch.
+- The toolbar icon shows minutes until your next break. Its popup opens settings and stats, with three switches on top: **Breakpip** on or off (off stops the timer, reminders, sounds and everything in your tabs, lets Chrome put the extension to sleep, and the badge says "off"), **Show in tabs** (reminders keep coming as notifications), and **On <this site>** to keep the buddy off one site. **Turn off Breakpip** in settings flips the same master switch.
 - Light in every tab: the tab overlay only restyles its frame when something actually changes, the page is never measured on mouse moves, and the frosted-glass blur is off (a frame can't see the page behind it anyway). Measured with the buddy floating on a page, the page's style recalculations went from about 6.6 a second to none, and the buddy frame's script time dropped by about a third.
 - When no visible tab is showing the buddy, break and water reminders arrive as system notifications instead.
 - Smart monitoring uses Chrome's idle detection and your activity in browser tabs.

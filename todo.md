@@ -1,6 +1,6 @@
-# 📋 Pixel Buddy Roadmap & TODO
+# 📋 Breakpip Roadmap & TODO
 
-Where Pixel Buddy stands, what's waiting on you (accounts and store dashboards), and ideas for later.
+Where Breakpip stands, what's waiting on you (accounts and store dashboards), and ideas for later.
 
 ---
 
@@ -40,7 +40,7 @@ Where Pixel Buddy stands, what's waiting on you (accounts and store dashboards),
 - `[ ]` **Hindi store listing**.
 - `[ ]` **Microsoft Edge Add-ons**: steps in `extension/STORE_LISTING.md`; then set `EDGE_ADDONS_URL` in `src/utils/links.ts`.
 - `[ ]` **Signing the desktop installers** (removes the "Apple could not verify" / SmartScreen warnings): Apple Developer Program for macOS (paid); SignPath Foundation (free for open source, by application) or Microsoft Store for Windows. See `docs/code_signing.md`.
-- `[ ]` **Check Open at Login after updating the desktop app**: open Pixel Buddy once, then look in System Settings → General → Login Items (macOS) or Task Manager → Startup apps (Windows). macOS may ask you to allow it the first time.
+- `[ ]` **Check Open at Login after updating the desktop app**: open Breakpip once, then look in System Settings → General → Login Items (macOS) or Task Manager → Startup apps (Windows). macOS may ask you to allow it the first time.
 - `[ ]` **Try "Quiet during calls" on a real call**: Windows and macOS (any call app: try Teams or FaceTime on the Mac, which only works with the new microphone helper). It was tested with automated checks and a simulated video call in Chrome, not a real meeting.
 - `[ ]` **Festival dates after 2030**: the Checks and release runs warn 9 months before a moon-based festival runs out of dates; add the next years to `src/utils/seasons.ts` and `website/dist/festivals.mjs`.
 

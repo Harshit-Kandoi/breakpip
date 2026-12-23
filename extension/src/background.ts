@@ -106,7 +106,7 @@ function handleIdleState(state: `${chrome.idle.IdleState}`): void {
 // ---- Scheduler ----
 
 let restoring = true; // swallow side effects while start-up rebuilds the saved state
-// The master switch (popup, or "Turn off Pixel Buddy" in settings). Off, the scheduler stops,
+// The master switch (popup, or "Turn off Breakpip" in settings). Off, the scheduler stops,
 // tabs remove the buddy, and nothing keeps the worker awake, so Chrome can put it to sleep.
 let enabled = true;
 let lastState: StateMachineData | null = null;
@@ -194,7 +194,7 @@ function showOff(): void {
   badge = 'off';
   void chrome.action.setBadgeText({ text: 'off' });
   void chrome.action.setBadgeBackgroundColor({ color: '#64748b' });
-  void chrome.action.setTitle({ title: 'Pixel Buddy — Off. Click to turn it back on.' });
+  void chrome.action.setTitle({ title: 'Breakpip — Off. Click to turn it back on.' });
 }
 
 function setEnabled(on: boolean): void {
@@ -247,7 +247,7 @@ function updateBadge(data: StateMachineData): void {
   badge = key;
   void chrome.action.setBadgeText({ text });
   void chrome.action.setBadgeBackgroundColor({ color });
-  void chrome.action.setTitle({ title: `Pixel Buddy — ${title}` });
+  void chrome.action.setTitle({ title: `Breakpip — ${title}` });
 }
 
 // Tabs mute their own reminder chimes (one per open tab would be noisy), so the worker

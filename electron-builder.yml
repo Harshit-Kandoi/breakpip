@@ -1,5 +1,5 @@
 appId: com.pixelbuddy.desktop
-productName: Pixel Buddy
+productName: Breakpip
 directories:
   buildResources: build
   output: release
@@ -18,8 +18,8 @@ win:
       arch: [x64]
 nsis:
   artifactName: pixel-buddy-${version}-windows-${arch}.${ext}
-  shortcutName: Pixel Buddy
-  uninstallDisplayName: Pixel Buddy
+  shortcutName: Breakpip
+  uninstallDisplayName: Breakpip
   createDesktopShortcut: true
 mac:
   # Free release channel: do not discover a local Developer ID certificate.

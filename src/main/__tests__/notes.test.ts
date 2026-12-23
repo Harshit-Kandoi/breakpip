@@ -54,6 +54,6 @@ describe('break notes', () => {
 
   it('exports as plain text', () => {
     const text = notesAsText(addNote([], 'fixing the login bug', Date.UTC(2026, 10, 12, 10, 0)), 'en-GB');
-    expect(text).toMatch(/^Pixel Buddy · break notes\n\n.*12 Nov 2026.*fixing the login bug\n$/);
+    expect(text).toMatch(/^Breakpip · break notes\n\n.*12 Nov 2026.*fixing the login bug\n$/);
   });
 });

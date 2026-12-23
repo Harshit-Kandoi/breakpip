@@ -138,7 +138,7 @@ describe('Scheduler', () => {
     scheduler.stop();
   });
 
-  test('using Pixel Buddy during a break (clicking it, settings) does not end the break', () => {
+  test('using Breakpip during a break (clicking it, settings) does not end the break', () => {
     const scheduler = new Scheduler(mockSettingsManager, mockActivityMonitor, vi.fn());
     scheduler.start(vi.fn());
     scheduler.handleTakeBreak();

@@ -4,11 +4,11 @@ Copy-paste text for the [Developer Dashboard](https://chrome.google.com/webstore
 
 ## Store listing
 
-**Name** (from the manifest, 75 characters max): Pixel Buddy – Break & Water Reminder, Pomodoro Timer
+**Name** (from the manifest, 75 characters max): Breakpip – Break & Water Reminder, Pomodoro Timer
 
 **Summary** (from the manifest, 132 characters max): A cute buddy in your tabs that reminds you to take breaks, drink water and rest your eyes. Guided stretches, Pomodoro, no login.
 
-The name and summary carry the phrases people search for (break reminder, water reminder, Pomodoro, eye strain). Keep "Pixel Buddy" first so the brand stays recognizable.
+The name and summary carry the phrases people search for (break reminder, water reminder, Pomodoro, eye strain). Keep "Breakpip" first so the brand stays recognizable.
 
 **Category:** Lifestyle → Well-being (less crowded than Productivity → Tools, and a closer match)
 
@@ -17,7 +17,7 @@ The name and summary carry the phrases people search for (break reminder, water 
 **Description:**
 
 ```
-Pixel Buddy is a cute little robot that lives in the corner of your browser tabs and reminds you to take breaks, drink water, and rest your eyes, so long workdays feel a little kinder.
+Breakpip is a cute little robot that lives in the corner of your browser tabs and reminds you to take breaks, drink water, and rest your eyes, so long workdays feel a little kinder.
 
 🧘 GUIDED BREAKS, NOT JUST ALERTS
 When it's break time, your buddy leads you through a short routine and acts it out with you:
@@ -55,7 +55,7 @@ When it's break time, your buddy leads you through a short routine and acts it o
 🌿 NEVER IN THE WAY
 • One buddy and one timer across all your tabs. Drag it anywhere.
 • Clicks pass through the space around it.
-• Hide it on any site, or turn Pixel Buddy off completely from the toolbar. Off means off: no timer, no reminders, nothing running in your tabs.
+• Hide it on any site, or turn Breakpip off completely from the toolbar. Off means off: no timer, no reminders, nothing running in your tabs.
 • Light on your computer: background tabs get no live updates, and the buddy rests when nothing's happening.
 
 🔒 PRIVATE BY DESIGN
@@ -81,7 +81,7 @@ The screenshots show the real app UI (zoomed 1.4× so it reads in store thumbnai
 **Single purpose:**
 
 ```
-Pixel Buddy shows a small companion on web pages that reminds the user to take breaks and drink water, based on a focus timer the user configures.
+Breakpip shows a small companion on web pages that reminds the user to take breaks and drink water, based on a focus timer the user configures.
 ```
 
 **Permission justifications:**
@@ -111,7 +111,7 @@ Live at https://chromewebstore.google.com/detail/pixel-buddy/ikggibbkgbebflafmla
 Merging to `main` builds, tests, and versions the extension automatically, and attaches `pixel-buddy-extension-<version>.zip` to that version's [GitHub release](https://github.com/Harshit-Kandoi/pixel-buddy/releases). Then:
 
 1. Download the zip from the release.
-2. Dashboard → Pixel Buddy → **Package** → **Upload new package** → choose the zip → **Submit for review**.
+2. Dashboard → Breakpip → **Package** → **Upload new package** → choose the zip → **Submit for review**.
 3. If the release changed what the listing shows, update the description and screenshots too (`npm run ext:screenshots` regenerates them).
 
 To build the zip by hand instead: bump `"version"` in `extension/public/manifest.json`, run `npm run ext:test`, then `npm run ext:zip`; the zip is in `release/`.

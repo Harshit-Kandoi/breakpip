@@ -1,4 +1,4 @@
-# Pixel Buddy — download the latest Windows installer and verify its SHA-256 checksum.
+# Breakpip — download the latest Windows installer and verify its SHA-256 checksum.
 # Usage (PowerShell):  irm https://raw.githubusercontent.com/Harshit-Kandoi/pixel-buddy/main/scripts/download.ps1 | iex
 # Saves the installer to your Downloads folder. It does not run it.
 & {

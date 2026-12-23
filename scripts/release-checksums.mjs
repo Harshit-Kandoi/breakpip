@@ -22,7 +22,7 @@ const files = (await readdir(directory))
   .sort();
 if (!files.length || files.some((name) => !expected.includes(name))) {
   throw new Error(
-    "Expected only current-version Pixel Buddy installers; use a clean output directory.",
+    "Expected only current-version Breakpip installers; use a clean output directory.",
   );
 }
 if (

@@ -136,7 +136,7 @@ try {
   const page = await attach(pageId);
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false }, page);
   const overlay = await waitFor(
-    () => evaluate(page, `(() => { const f = document.querySelector('iframe[title="Pixel Buddy"]'); if (!f || getComputedStyle(f).display === 'none') return null; const r = f.getBoundingClientRect(); return { src: f.src, w: r.width, h: r.height, allow: f.allow }; })()`),
+    () => evaluate(page, `(() => { const f = document.querySelector('iframe[title="Breakpip"]'); if (!f || getComputedStyle(f).display === 'none') return null; const r = f.getBoundingClientRect(); return { src: f.src, w: r.width, h: r.height, allow: f.allow }; })()`),
     "the overlay frame",
   );
   check("Overlay frame appears on a web page", overlay.src.startsWith(origin), `${overlay.w}×${overlay.h}`);
@@ -152,7 +152,7 @@ try {
     await delay(450); // let bubbles finish sliding in before measuring
     const r = await evaluate(frame, `(() => { const e = document.querySelector('${selector}'); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; })()`);
     if (!r) throw new Error(`no element ${selector}`);
-    const box = await evaluate(page, `(() => { const b = document.querySelector('iframe[title="Pixel Buddy"]').getBoundingClientRect(); return { x: b.x, y: b.y }; })()`);
+    const box = await evaluate(page, `(() => { const b = document.querySelector('iframe[title="Breakpip"]').getBoundingClientRect(); return { x: b.x, y: b.y }; })()`);
     const x = box.x + r.x;
     const y = box.y + r.y;
     await delay(100); // the frame reports where its UI is every 100 ms
@@ -184,13 +184,13 @@ try {
   const expectedTiles = festivalNow ? 2 + 1 + 1 : 1 + 1 + 1; // classic (+ festival) + locked + add
   check("Avatar picker hides the festival collection", tiles.length === expectedTiles && tiles.some((t) => /to collect/.test(t)), tiles.join(" | "));
   const active = await evaluate(frame, `document.querySelector('.media-card-active .media-card-label')?.textContent ?? ''`);
-  check(`Auto mode wears today's character (${festivalNow?.name ?? "classic"})`, active.startsWith(festivalNow?.name ?? "Pixel Buddy"), active);
+  check(`Auto mode wears today's character (${festivalNow?.name ?? "classic"})`, active.startsWith(festivalNow?.name ?? "Breakpip"), active);
   const calendar = await evaluate(frame, `document.querySelector('.festival-calendar')?.innerText.replace(/\\n/g, ' ') ?? ''`);
   check("Festival calendar shows what's coming up", comingUp.every((name, i) => calendar.indexOf(name) > (i ? calendar.indexOf(comingUp[i - 1]) : -1)), calendar);
   const switchText = await evaluate(frame, `document.querySelector('[aria-label="Dress up for festivals"]').closest('.switch-row').innerText.replace(/\\n/g, ' ')`);
   check("Festival switch explains the claim", festivalNow ? switchText.includes(festivalNow.name) && /more breaks?/.test(switchText) : /Limited-time/.test(switchText), switchText);
-  await evaluate(frame, `[...document.querySelectorAll('.media-card')].find(c => c.textContent.includes('Pixel Buddy')).click()`);
-  await waitFor(() => evaluate(frame, `(document.querySelector('.media-card-active')?.textContent ?? '').includes('Pixel Buddy')`), "classic selected");
+  await evaluate(frame, `[...document.querySelectorAll('.media-card')].find(c => c.textContent.includes('Breakpip')).click()`);
+  await waitFor(() => evaluate(frame, `(document.querySelector('.media-card-active')?.textContent ?? '').includes('Breakpip')`), "classic selected");
   const picked = await evaluate(frame, `Promise.all([window.api.getSettings(), Promise.resolve(document.querySelector('.media-card-active img').getAttribute('src'))]).then(([s, src]) => ({ skin: s.avatarSkin, src }))`);
   // Settings replace the buddy while open, so close them to see it, then come back.
   await evaluate(frame, `document.querySelector('[aria-label="Close settings"]').click()`);
@@ -279,7 +279,7 @@ try {
   check("Settings shows the live timer at the top", /Next break in/.test(await evaluate(frame, `document.querySelector('.now-card')?.innerText ?? ''`)));
   await evaluate(frame, `document.querySelector('[aria-label="Close settings"]').click()`);
 
-  // Using Pixel Buddy during a break (here: clicking around settings in the toolbar popup)
+  // Using Breakpip during a break (here: clicking around settings in the toolbar popup)
   // must not end the break; steady input in the page afterwards (back to work) does.
   await evaluate(frame, `window.api.saveSettings({ breakDuration: 5 })`);
   await evaluate(frame, `window.api.takeBreak()`);
@@ -381,7 +381,7 @@ try {
 
   // Hide on one site: the buddy leaves that site's tabs and comes back when it's allowed again.
   await send("Target.activateTarget", { targetId: pageId });
-  const frameShown = `!!document.querySelector('iframe[title="Pixel Buddy"]')`;
+  const frameShown = `!!document.querySelector('iframe[title="Breakpip"]')`;
   await evaluate(worker, `chrome.storage.local.set({ hiddenSites: ['127.0.0.1'] })`);
   check("Hiding the buddy on a site removes it there", await waitFor(() => evaluate(page, `!${frameShown} || null`), "the frame to go").catch(() => false));
   await evaluate(worker, `chrome.storage.local.set({ hiddenSites: [] })`);
@@ -392,7 +392,7 @@ try {
   const switchPopup = await attach(switchPopupId);
   await waitFor(() => evaluate(switchPopup, `!!document.querySelector('.settings-panel')`), "the popup");
   await evaluate(switchPopup, `document.getElementById('enabled').click()`, true);
-  check("Turning Pixel Buddy off shows the off card", await waitFor(() => evaluate(switchPopup, `!!document.querySelector('.popup-off') || null`), "the off card").catch(() => false));
+  check("Turning Breakpip off shows the off card", await waitFor(() => evaluate(switchPopup, `!!document.querySelector('.popup-off') || null`), "the off card").catch(() => false));
   check("Turning it off removes the buddy from tabs", await waitFor(() => evaluate(page, `!${frameShown} || null`), "the frame to go").catch(() => false));
   const offBadge = await waitFor(() => evaluate(worker, `chrome.action.getBadgeText({}).then(t => t === 'off' && t)`), "the off badge").catch(() => "");
   check("Toolbar badge says off", offBadge === "off", offBadge);

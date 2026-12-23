@@ -23,7 +23,7 @@ const FESTIVAL_ART: Record<FestivalSkin, string> = { newyear, sankranti, lunarne
 
 // The classic buddy first, then one character per festival in calendar order.
 export const AVATAR_SKINS: { id: AvatarSkin; label: string; title: string; src: string }[] = [
-  { id: 'classic', label: 'Pixel Buddy', title: 'The classic Pixel Buddy', src: classic },
+  { id: 'classic', label: 'Breakpip', title: 'The classic Breakpip', src: classic },
   ...FESTIVALS.map(f => ({ id: f.skin, label: f.name, title: `${f.name} buddy ${f.emoji}`, src: FESTIVAL_ART[f.skin] })),
 ];
 

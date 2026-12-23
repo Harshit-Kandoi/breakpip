@@ -1,6 +1,6 @@
 # Free releases and operating-system security
 
-Pixel Buddy's release workflow uses no signing certificates, Apple Developer membership, paid signing service, or signing secrets. The only release credential is GitHub's automatic, short-lived `GITHUB_TOKEN`.
+Breakpip's release workflow uses no signing certificates, Apple Developer membership, paid signing service, or signing secrets. The only release credential is GitHub's automatic, short-lived `GITHUB_TOKEN`.
 
 ## macOS
 

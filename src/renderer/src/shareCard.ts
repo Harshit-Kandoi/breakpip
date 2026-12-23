@@ -106,7 +106,7 @@ export async function drawShareCard(settings: AppSettings, skin: AvatarSkin, now
   ctx.fillRect(0, H - 72, W, 72);
   ctx.fillStyle = INK;
   ctx.font = `800 22px ${FONT}`;
-  ctx.fillText('pixel buddy', 72, H - 28);
+  ctx.fillText('breakpip', 72, H - 28);
   ctx.fillStyle = MUTED;
   ctx.font = `500 18px ${FONT}`;
   ctx.fillText('A free break & water reminder for Chrome and desktop', 214, H - 29);
