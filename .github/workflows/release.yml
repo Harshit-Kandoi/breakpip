@@ -157,8 +157,8 @@ jobs:
             echo "::warning::Mounting the DMG failed; retrying in 15 s."; sleep 15
           done
           trap 'hdiutil detach "$mount" || hdiutil detach -force "$mount"' EXIT
-          ditto "$mount/Pixel Buddy.app" "$destination/Pixel Buddy.app"
-          app="$destination/Pixel Buddy.app/Contents/MacOS/Pixel Buddy"
+          ditto "$mount/Breakpip.app" "$destination/Breakpip.app"
+          app="$destination/Breakpip.app/Contents/MacOS/Breakpip"
           node scripts/smoke-desktop.mjs "$app" || {
             echo "::warning::The launch check failed once on this runner; trying again."
             sleep 10
@@ -236,7 +236,7 @@ jobs:
           if [ -n "$NOTES" ]; then printf '%s\n\n' "$NOTES" > release-notes.md; else : > release-notes.md; fi
           cat docs/release-notes.md >> release-notes.md
           if [ "$PUBLISH" = "true" ]; then
-            gh release create "$RELEASE_TAG" installers/* --verify-tag --latest --title "Pixel Buddy $RELEASE_TAG" --notes-file release-notes.md
+            gh release create "$RELEASE_TAG" installers/* --verify-tag --latest --title "Breakpip $RELEASE_TAG" --notes-file release-notes.md
           else
-            gh release create "$RELEASE_TAG" installers/* --verify-tag --draft --title "Pixel Buddy $RELEASE_TAG" --notes-file release-notes.md
+            gh release create "$RELEASE_TAG" installers/* --verify-tag --draft --title "Breakpip $RELEASE_TAG" --notes-file release-notes.md
           fi

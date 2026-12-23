@@ -1,6 +1,6 @@
 // mic-in-use: prints 1 if any app is using a microphone right now, else 0, then exits.
 //
-// Pixel Buddy's "Quiet during calls" on macOS runs this every 20 seconds. It only asks Core Audio
+// Breakpip's "Quiet during calls" on macOS runs this every 20 seconds. It only asks Core Audio
 // whether input is running; it never opens the microphone or records anything, so it needs no
 // microphone permission.
 //

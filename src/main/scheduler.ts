@@ -8,7 +8,7 @@ import { APP_STATES, awaySecondsFor } from '../utils/constants';
 // means steady input, not a single mouse nudge: this many active seconds within the window.
 export const RETURN_ACTIVE_SECONDS = 4;
 export const RETURN_WINDOW_SECONDS = 8;
-// Using Pixel Buddy itself (clicking it, settings) is not coming back to work: input is
+// Using Breakpip itself (clicking it, settings) is not coming back to work: input is
 // ignored for this long after each interaction with the buddy.
 export const BUDDY_INTERACTION_HOLD_SECONDS = 15;
 
@@ -236,7 +236,7 @@ export class Scheduler {
     if (active && this.stateMachine.getState() === APP_STATES.IDLE) this.stateMachine.transitionTo(APP_STATES.WORKING);
   }
 
-  /** The user is using Pixel Buddy itself (clicking it, settings); that isn't coming back to work. */
+  /** The user is using Breakpip itself (clicking it, settings); that isn't coming back to work. */
   public handleBuddyInteraction(): void {
     if (this.stateMachine.getState() !== APP_STATES.BREAK) return;
     this.buddyHoldTicks = BUDDY_INTERACTION_HOLD_SECONDS;

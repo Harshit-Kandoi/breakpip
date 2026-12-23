@@ -112,7 +112,7 @@ try {
       expression: `(async () => {
         if (!document.querySelector('#root')?.children.length || !window.api) return false;
         const [settings, state] = await Promise.all([window.api.getSettings(), window.api.getState()]);
-        return Boolean(settings && state && document.title === 'Pixel Buddy');
+        return Boolean(settings && state && document.title === 'Breakpip');
       })()`,
       awaitPromise: true,
       returnByValue: true,

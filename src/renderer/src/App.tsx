@@ -251,7 +251,7 @@ function App({ initialShowSettings = true }: { initialShowSettings?: boolean }):
     }
   }, [settings]);
 
-  // Clicking the buddy, using settings, or typing in them during a break is using Pixel Buddy,
+  // Clicking the buddy, using settings, or typing in them during a break is using Breakpip,
   // not coming back to work: tell the scheduler so it doesn't end the break.
   useEffect(() => {
     let last = 0;
@@ -700,7 +700,7 @@ function App({ initialShowSettings = true }: { initialShowSettings?: boolean }):
               )}
 
               {showReviewAsk && (
-                <div className="bubble-stars non-draggable" role="group" aria-label="Rate Pixel Buddy">
+                <div className="bubble-stars non-draggable" role="group" aria-label="Rate Breakpip">
                   {[1, 2, 3, 4, 5].map((stars) => (
                     <button key={stars} type="button" className="bubble-star" aria-label={`${stars} star${stars === 1 ? '' : 's'}`} onClick={() => answerReviewAsk(stars)}>
                       ★

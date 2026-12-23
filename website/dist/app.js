@@ -114,7 +114,7 @@ if (festival) {
   const { skin, name, emoji } = festival.festival;
   for (const img of [document.querySelector('#hero-buddy'), demoBuddy]) {
     img.src = `assets/buddy-${skin}.svg`;
-    img.alt = `Pixel Buddy dressed up for ${name}`;
+    img.alt = `Breakpip dressed up for ${name}`;
   }
   document.querySelector('#hero-bubble').innerHTML = `Happy ${name}! ${emoji}<br>Don’t forget a little break. <span>✦</span>`;
 }

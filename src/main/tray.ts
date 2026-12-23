@@ -36,7 +36,7 @@ export class TrayManager {
     }
 
     this.tray = new Tray(image);
-    this.tray.setToolTip('Pixel Buddy');
+    this.tray.setToolTip('Breakpip');
     this.updateMenu({
       state: APP_STATES.WORKING,
       activeWorkSeconds: 0,
@@ -104,7 +104,7 @@ export class TrayManager {
     if (menuKey === this.lastMenuKey) return;
     this.lastMenuKey = menuKey;
     const contextMenu = Menu.buildFromTemplate([
-      { label: `Pixel Buddy - ${statusText} ${timeText ? `(${timeText})` : ''}`, enabled: false },
+      { label: `Breakpip - ${statusText} ${timeText ? `(${timeText})` : ''}`, enabled: false },
       { type: 'separator' },
       { label: 'Settings...', click: () => this.onOpenSettings() },
       { label: data.isPaused ? 'Resume Reminders' : 'Pause Reminders', click: () => this.onTogglePause() },
@@ -113,7 +113,7 @@ export class TrayManager {
       ...(this.startup
         ? [{ label: 'Open at Login', type: 'checkbox' as const, checked: startsAtLogin, click: () => this.startup?.toggle() }, { type: 'separator' as const }]
         : []),
-      { label: 'Quit Pixel Buddy', click: () => app.quit() },
+      { label: 'Quit Breakpip', click: () => app.quit() },
     ]);
 
     this.tray.setContextMenu(contextMenu);

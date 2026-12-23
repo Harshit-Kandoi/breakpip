@@ -6,7 +6,7 @@ platform='auto'
 outdir='.'
 usage() {
   cat <<'HELP'
-Pixel Buddy — download a free desktop companion
+Breakpip — download a free desktop companion
 Usage: bash download.sh [--platform auto|windows|mac-arm64|mac-x64|linux|linux-deb] [--output DIRECTORY]
 Downloads the latest published GitHub release and verifies its SHA-256 checksum.
 Does not run the installer. Requires curl and Python 3.

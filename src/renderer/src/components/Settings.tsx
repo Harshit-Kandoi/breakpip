@@ -312,7 +312,7 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSave, onClose, o
             <circle cx="12" cy="12" r="3" />
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
-          <span className="settings-title">Pixel Buddy</span>
+          <span className="settings-title">Breakpip</span>
         </div>
         <button className="settings-close non-draggable" onClick={onClose} aria-label="Close settings" onMouseDown={(e) => e.stopPropagation()}>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -801,8 +801,8 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSave, onClose, o
                     <span className="switch-label">Open at Login</span>
                     <span className="switch-sublabel">
                       {loginItem?.needsApproval && startOnBoot
-                        ? 'macOS needs your OK: System Settings → General → Login Items → turn on Pixel Buddy.'
-                        : 'Start Pixel Buddy when you sign in. Turn off to open it yourself. Also in the tray menu.'}
+                        ? 'macOS needs your OK: System Settings → General → Login Items → turn on Breakpip.'
+                        : 'Start Breakpip when you sign in. Turn off to open it yourself. Also in the tray menu.'}
                     </span>
                   </div>
                   <label className="switch non-draggable">
@@ -904,7 +904,7 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSave, onClose, o
               </div>
               {!hasPermission && askedPermission && (
                 <p className="permission-hint">
-                  Turn on <b>Pixel Buddy</b> in Privacy &amp; Security → Accessibility. Already on? macOS may still
+                  Turn on <b>Breakpip</b> in Privacy &amp; Security → Accessibility. Already on? macOS may still
                   remember an older copy of the app: turn it off and on again (or remove it with − and add it back).
                   This updates by itself within a few seconds.
                 </p>
@@ -1040,7 +1040,7 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSave, onClose, o
           title={IN_EXTENSION_PAGE ? 'Stops all reminders and removes the buddy from your tabs. Turn it back on from the toolbar button.' : undefined}
           style={{ marginTop: '16px', width: '100%', display: 'flex', justifyContent: 'center' }}
         >
-          {IN_EXTENSION_PAGE ? 'Turn off Pixel Buddy' : 'Quit Pixel Buddy'}
+          {IN_EXTENSION_PAGE ? 'Turn off Breakpip' : 'Quit Breakpip'}
         </button>
       </div>
     </div>

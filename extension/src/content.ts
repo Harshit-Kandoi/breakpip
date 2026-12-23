@@ -64,7 +64,7 @@ function mount(): void {
   if (frame) return;
   frame = document.createElement('iframe');
   frame.src = chrome.runtime.getURL('page.html');
-  frame.title = 'Pixel Buddy';
+  frame.title = 'Breakpip';
   frame.setAttribute('allowtransparency', 'true');
   frame.allow = 'clipboard-write'; // lets "Copy image" on the share card work inside the frame
   visible = interactive = false;
@@ -122,7 +122,7 @@ const orphanCheck = setInterval(() => {
 }, 5000);
 
 // Page input counts toward smart monitoring, like the desktop app's global input hook.
-// Turned off, Pixel Buddy doesn't listen at all.
+// Turned off, Breakpip doesn't listen at all.
 let lastPing = 0;
 const ping = (): void => {
   if (!enabled || Date.now() - lastPing < 1000 || !chrome.runtime?.id) return;

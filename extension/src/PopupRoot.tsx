@@ -6,7 +6,7 @@ import { KEY_ENABLED, KEY_HIDDEN_SITES, KEY_PAGES_ENABLED } from './protocol';
 const KEYS = [KEY_ENABLED, KEY_PAGES_ENABLED, KEY_HIDDEN_SITES];
 
 /**
- * The popup's content: settings and stats while Pixel Buddy is on, a "Turn on" card while it's off.
+ * The popup's content: settings and stats while Breakpip is on, a "Turn on" card while it's off.
  * `onChange` gets each storage change (it updates the switches above) and says whether it's on.
  */
 export function PopupRoot({ onChange, onTurnOn }: { onChange: (values: Record<string, unknown>) => boolean; onTurnOn: () => void }): JSX.Element | null {
@@ -27,7 +27,7 @@ export function PopupRoot({ onChange, onTurnOn }: { onChange: (values: Record<st
   return (
     <div className="popup-off">
       <img src={buddy} alt="" width={88} height={88} />
-      <h2>Pixel Buddy is off</h2>
+      <h2>Breakpip is off</h2>
       <p>No reminders, no sounds, and nothing runs on your pages. Your settings, stats and notes are kept.</p>
       <button type="button" className="btn btn-primary" onClick={onTurnOn}>Turn on</button>
     </div>

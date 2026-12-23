@@ -5,7 +5,7 @@ import { pathToFileURL } from 'url';
 import { electronApp, optimizer, is } from '@electron-toolkit/utils';
 
 // Retain the original app-data directory when upgrading from the starter-named app.
-// The public app name and installer branding are Pixel Buddy.
+// The public app name and installer branding are Breakpip.
 const legacyUserData = path.join(app.getPath('appData'), 'my-app');
 if (fs.existsSync(path.join(legacyUserData, 'settings.json'))) {
   app.setPath('userData', legacyUserData);

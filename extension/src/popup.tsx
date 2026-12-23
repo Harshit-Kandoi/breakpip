@@ -79,7 +79,7 @@ installApi(PORT_POPUP, {
   setSettingsVisible: noop,
   dragStart: noop,
   dragEnd: noop,
-  // "Turn off Pixel Buddy" in settings flips the master switch; the popup then shows the off card.
+  // "Turn off Breakpip" in settings flips the master switch; the popup then shows the off card.
   quit() { void setEnabled(false); },
 });
 

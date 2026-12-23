@@ -1,38 +1,118 @@
-// Native vector artwork for the Pixel Buddy desktop icon. No external image tools.
+// The Breakpip logo mark: "pip", a tiny pixel creature on a 16×16 grid (so it stays sharp at
+// favicon size). Draws every icon from that one grid, using only macOS tools.
+// Usage (from the repo root): swift scripts/build-icons.swift
 import Foundation
 import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
-let size = 1024
-let space = CGColorSpaceCreateDeviceRGB()
-let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: size * 4, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-func color(_ hex: UInt32) -> CGColor { CGColor(red: CGFloat((hex >> 16) & 255) / 255, green: CGFloat((hex >> 8) & 255) / 255, blue: CGFloat(hex & 255) / 255, alpha: 1) }
-let ink: UInt32 = 0x173a2a
-ctx.setFillColor(color(0xf5f4eb))
-ctx.addPath(CGPath(roundedRect: CGRect(x: 0, y: 0, width: size, height: size), cornerWidth: 200, cornerHeight: 200, transform: nil)); ctx.fillPath()
-ctx.translateBy(x: 56, y: 980); ctx.scaleBy(x: 3.8, y: -3.8)
-ctx.setLineJoin(.round)
-func polygon(_ points: [(CGFloat, CGFloat)], _ fill: UInt32, _ stroke: UInt32 = ink, _ width: CGFloat = 6) {
-    ctx.beginPath(); ctx.move(to: CGPoint(x: points[0].0, y: points[0].1))
-    for p in points.dropFirst() { ctx.addLine(to: CGPoint(x: p.0, y: p.1)) }
-    ctx.closePath(); ctx.setFillColor(color(fill)); ctx.setStrokeColor(color(stroke)); ctx.setLineWidth(width); ctx.drawPath(using: .fillStroke)
+
+// . empty  K outline  G body  W eye glint  P peach sprout and cheeks
+let pip = [
+    "..........PP....",
+    ".........PPP....",
+    "........KP......",
+    ".......K........",
+    "....KKKKKKKK....",
+    "..KKGGGGGGGGKK..",
+    ".KGGGGGGGGGGGGK.",
+    ".KGWKGGGGGGWKGK.",
+    ".KGKKGGGGGGKKGK.",
+    "KGGGGGGGGGGGGGGK",
+    "KGPPGGKGGKGGPPGK",
+    "KGGGGGGKKGGGGGGK",
+    ".KGGGGGGGGGGGGK.",
+    "..KKGGGGGGGGKK..",
+    "....KKKKKKKK....",
+    "...KKK....KKK...",
+]
+let palette: [Character: UInt32] = ["K": 0x173a2a, "G": 0xb9d989, "W": 0xf5f4eb, "P": 0xf49b80]
+precondition(pip.count == 16 && pip.allSatisfy { $0.count == 16 && $0.allSatisfy { $0 == "." || palette[$0] != nil } })
+
+func color(_ hex: UInt32) -> CGColor {
+    CGColor(red: CGFloat((hex >> 16) & 255) / 255, green: CGFloat((hex >> 8) & 255) / 255, blue: CGFloat(hex & 255) / 255, alpha: 1)
 }
-func rect(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ fill: UInt32, _ stroke: Bool = false) {
-    ctx.setFillColor(color(fill)); ctx.fill(CGRect(x: x, y: y, width: w, height: h))
-    if stroke { ctx.setStrokeColor(color(ink)); ctx.setLineWidth(6); ctx.stroke(CGRect(x: x, y: y, width: w, height: h)) }
+
+// `tile` puts the mark on a rounded cream square (app icons); otherwise it fills the canvas.
+func render(_ size: Int, tile: Bool) -> Data {
+    let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: size * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    let s = CGFloat(size)
+    if tile {
+        ctx.setFillColor(color(0xf5f4eb))
+        ctx.addPath(CGPath(roundedRect: CGRect(x: 0, y: 0, width: s, height: s), cornerWidth: s * 0.195, cornerHeight: s * 0.195, transform: nil))
+        ctx.fillPath()
+    }
+    let cell = tile ? max(1, floor(s * 0.75 / 16)) : s / 16
+    let inset = (s - cell * 16) / 2
+    ctx.setShouldAntialias(false)
+    for (y, row) in pip.enumerated() {
+        for (x, key) in row.enumerated() where key != "." {
+            ctx.setFillColor(color(palette[key]!))
+            ctx.fill(CGRect(x: inset + CGFloat(x) * cell, y: inset + CGFloat(15 - y) * cell, width: cell, height: cell))
+        }
+    }
+    let data = NSMutableData()
+    let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil)!
+    CGImageDestinationAddImage(destination, ctx.makeImage()!, nil)
+    precondition(CGImageDestinationFinalize(destination))
+    return data as Data
 }
-polygon([(71,174),(85,180),(85,215),(57,215),(57,195),(71,195)],0x326a4c)
-polygon([(169,174),(155,180),(155,215),(183,215),(183,195),(169,195)],0x326a4c)
-rect(27,112,22,57,0x88ae64,true); rect(191,112,22,57,0x88ae64,true)
-polygon([(58,62),(182,62),(182,79),(200,79),(200,175),(182,175),(182,192),(58,192),(58,175),(40,175),(40,79),(58,79)],0xb9d989)
-rect(60,84,120,65,0xeaf2bf,true); rect(77,103,14,20,ink); rect(149,103,14,20,ink)
-ctx.setStrokeColor(color(ink)); ctx.setLineWidth(6); ctx.beginPath(); ctx.move(to: CGPoint(x: 107,y: 122)); ctx.addLine(to: CGPoint(x: 107,y: 130));ctx.addLine(to: CGPoint(x: 133,y: 130));ctx.addLine(to: CGPoint(x: 133,y: 122));ctx.strokePath()
-ctx.setStrokeColor(color(0x7b9f59));ctx.beginPath();ctx.move(to: CGPoint(x:83,y:162));ctx.addLine(to: CGPoint(x:156,y:162));ctx.strokePath()
-ctx.setStrokeColor(color(ink));ctx.beginPath();ctx.move(to: CGPoint(x:120,y:61));ctx.addLine(to: CGPoint(x:120,y:30));ctx.strokePath()
-ctx.beginPath();ctx.move(to: CGPoint(x:120,y:17));ctx.addCurve(to: CGPoint(x:146,y:17),control1:CGPoint(x:128,y:-1),control2:CGPoint(x:149,y:5));ctx.addCurve(to: CGPoint(x:120,y:39),control1:CGPoint(x:143,y:27),control2:CGPoint(x:128,y:34));ctx.addCurve(to: CGPoint(x:94,y:17),control1:CGPoint(x:112,y:34),control2:CGPoint(x:97,y:27));ctx.addCurve(to: CGPoint(x:120,y:17),control1:CGPoint(x:91,y:5),control2:CGPoint(x:112,y:-1));ctx.closePath();ctx.setFillColor(color(0xf49b80));ctx.setLineWidth(4);ctx.drawPath(using:.fillStroke)
-let image = ctx.makeImage()!
-for output in ["build/icon.png", "resources/icon.png"] {
- let destination = CGImageDestinationCreateWithURL(URL(fileURLWithPath: output) as CFURL, UTType.png.identifier as CFString, 1, nil)!
- CGImageDestinationAddImage(destination,image,nil)
- precondition(CGImageDestinationFinalize(destination))
+
+func write(_ data: Data, _ path: String) { try! data.write(to: URL(fileURLWithPath: path)) }
+
+// SVG: one rect per horizontal run of a colour.
+var rects = ""
+for (y, row) in pip.enumerated() {
+    let keys = Array(row)
+    var x = 0
+    while x < 16 {
+        var end = x + 1
+        while end < 16 && keys[end] == keys[x] { end += 1 }
+        if let hex = palette[keys[x]] {
+            rects += "<rect x=\"\(x)\" y=\"\(y)\" width=\"\(end - x)\" height=\"1\" fill=\"#\(String(format: "%06x", hex))\"/>"
+        }
+        x = end
+    }
 }
+let mark = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\">\(rects)</svg>\n"
+write(Data(mark.utf8), "website/dist/assets/logo.svg")
+write(Data(mark.utf8), "extension/store-assets/src/logo.svg")
+let tiled = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" shape-rendering=\"crispEdges\"><rect width=\"1024\" height=\"1024\" rx=\"200\" fill=\"#f5f4eb\"/><g transform=\"translate(128 128) scale(48)\">\(rects)</g></svg>\n"
+write(Data(tiled.utf8), "build/icon.svg")
+
+write(render(1024, tile: true), "build/icon.png")
+// The tray resizes this to 16 or 24 px, so it has no tile around the mark.
+write(render(192, tile: false), "resources/icon.png")
+for size in [16, 32, 48] { write(render(size, tile: false), "extension/public/icons/icon-\(size).png") }
+write(render(128, tile: true), "extension/public/icons/icon-128.png")
+write(render(128, tile: true), "extension/store-assets/store-icon-128.png")
+
+// Windows .ico: a directory of PNG images.
+let icoSizes = [16, 24, 32, 48, 64, 128, 256]
+let images = icoSizes.map { render($0, tile: $0 >= 64) }
+var ico = Data()
+func le16(_ v: Int) { ico.append(contentsOf: [UInt8(v & 255), UInt8((v >> 8) & 255)]) }
+func le32(_ v: Int) { le16(v & 0xffff); le16(v >> 16) }
+le16(0); le16(1); le16(images.count)
+var offset = 6 + 16 * images.count
+for (size, image) in zip(icoSizes, images) {
+    ico.append(contentsOf: [UInt8(size % 256), UInt8(size % 256), 0, 0])
+    le16(1); le16(32); le32(image.count); le32(offset)
+    offset += image.count
+}
+images.forEach { ico.append($0) }
+write(ico, "build/icon.ico")
+
+// macOS .icns, through iconutil.
+let iconset = FileManager.default.temporaryDirectory.appendingPathComponent("breakpip-\(UUID().uuidString).iconset")
+try! FileManager.default.createDirectory(at: iconset, withIntermediateDirectories: true)
+for size in [16, 32, 128, 256, 512] {
+    write(render(size, tile: size >= 64), iconset.appendingPathComponent("icon_\(size)x\(size).png").path)
+    write(render(size * 2, tile: size >= 32), iconset.appendingPathComponent("icon_\(size)x\(size)@2x.png").path)
+}
+let iconutil = Process()
+iconutil.executableURL = URL(fileURLWithPath: "/usr/bin/iconutil")
+iconutil.arguments = ["-c", "icns", iconset.path, "-o", "build/icon.icns"]
+try! iconutil.run()
+iconutil.waitUntilExit()
+precondition(iconutil.terminationStatus == 0)
+try! FileManager.default.removeItem(at: iconset)
