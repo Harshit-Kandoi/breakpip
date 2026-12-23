@@ -4,6 +4,8 @@ import { SpeechBubble } from './components/SpeechBubble';
 import { Timer } from './components/Timer';
 import { Settings } from './components/Settings';
 import { WidgetPanel } from './components/WidgetPanel';
+import { HoldButton } from './components/HoldButton';
+import { StreakBurst } from './components/StreakBurst';
 import { AppSettings, BuddyAnchor, StateMachineData } from '../../utils/types';
 import { BREAK_TIPS, getRandomBuddyLine, FESTIVE_LINES } from '../../utils/quotes';
 import { CLAIM_BREAKS, claimStatus, resolveAvatarSkin } from '../../utils/seasons';
@@ -68,6 +70,7 @@ function App({ initialShowSettings = true }: { initialShowSettings?: boolean }):
   const [claimLaterAt, setClaimLaterAt] = useState(-1); // "Later" on the claim prompt waits for the next break
   const lastFestivalBreaks = useRef<number | null>(null);
   const lastStreak = useRef<number | null>(null);
+  const [streakBurst, setStreakBurst] = useState(0); // the streak length being celebrated, 0 = none
   const [onBattery, setOnBattery] = useState(false);
   const [batteryTipDismissed, setBatteryTipDismissed] = useState(false);
   const [resting, setResting] = useState(false);
@@ -247,6 +250,7 @@ function App({ initialShowSettings = true }: { initialShowSettings?: boolean }):
     const previous = lastStreak.current;
     lastStreak.current = current;
     if (previous !== null && current > previous && STREAK_MILESTONES.includes(current)) {
+      setStreakBurst(current);
       setClickedDialogue(`🔥 ${current} days in a row with breaks!\nThat's a real habit${settings.userName ? `, ${settings.userName}` : ''}. Proud of you.`);
     }
   }, [settings]);
@@ -552,6 +556,7 @@ function App({ initialShowSettings = true }: { initialShowSettings?: boolean }):
 
   return (
     <div className="app-container">
+      {streakBurst > 0 && <StreakBurst key={streakBurst} onDone={() => setStreakBurst(0)} />}
       {showSettings ? (
         <Settings 
           settings={settings} 
@@ -622,12 +627,7 @@ function App({ initialShowSettings = true }: { initialShowSettings?: boolean }):
                   >
                     Snooze
                   </button>
-                  <button 
-                    className="btn btn-danger" 
-                    onClick={() => window.api.skip()}
-                  >
-                    Skip
-                  </button>
+                  <HoldButton className="btn btn-danger" label="Skip" onConfirm={() => window.api.skip()} />
                 </div>
               )}
 

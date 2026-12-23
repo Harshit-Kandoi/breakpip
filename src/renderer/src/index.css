@@ -1785,3 +1785,32 @@ html.buddy-left .buddy-mood { right: auto; left: 4px; }
 .week-label { font-size: 10px; color: #93a89b; line-height: 1; padding-bottom: 4px; }
 .week-day.today .week-label { color: #e2eade; font-weight: 600; }
 .week-best { margin-top: 6px; font-size: 10px; color: #93a89b; }
+
+/* Small interaction feedback. */
+@media (prefers-reduced-motion: no-preference) {
+  /* `scale` composes with the transforms buttons already use for hover and position. */
+  button:active:not(:disabled), .switch:active .slider { scale: 0.96; }
+  .setting-text-input, .setting-select, .break-note-input { transition: border-color 0.15s, box-shadow 0.15s; }
+}
+.setting-text-input:focus, .setting-select:focus, .break-note-input:focus { box-shadow: 0 0 0 3px hsla(var(--theme-hue), 50%, 60%, 0.22); }
+
+/* Tab indicator: one pill that slides between the two tabs. */
+.settings-tab-bar, .widget-tabs { position: relative; --tab-pad: 2px; }
+.settings-tab-bar { --tab-pad: 4px; }
+.settings-tab-bar::before, .widget-tabs::before {
+  content: ''; position: absolute; top: var(--tab-pad); bottom: var(--tab-pad); left: var(--tab-pad);
+  width: calc(50% - var(--tab-pad)); border-radius: 8px; background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); pointer-events: none; transition: translate 0.2s ease;
+}
+.widget-tabs::before { border-radius: 6px; }
+.settings-tab-bar:has(> :last-child.active)::before, .widget-tabs:has(> :last-child.active)::before { translate: 100% 0; }
+.settings-tab-bar > button, .widget-tabs > button { position: relative; }
+.settings-tab-bar > button.active, .widget-tabs > button.active { background: transparent; box-shadow: none; }
+
+/* Hold to confirm: a fill that grows while the button is held. */
+.hold-btn { position: relative; overflow: hidden; touch-action: none; user-select: none; }
+.hold-btn > span { position: relative; }
+.hold-btn::before { content: ''; position: absolute; inset: 0; background: rgba(239, 68, 68, 0.45); transform: scaleX(0); transform-origin: left; }
+.hold-btn.holding::before { transform: scaleX(1); transition: transform var(--hold-ms) linear; }
+
+.streak-burst { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
