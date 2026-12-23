@@ -18,4 +18,4 @@ Allow: /
 Disallow: /feedback.html
 Disallow: /goodbye.html
 
-Sitemap: https://pixelbuddy.harshitkandoi.in/sitemap.xml
+Sitemap: https://breakpip.harshitkandoi.in/sitemap.xml

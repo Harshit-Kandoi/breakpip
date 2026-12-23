@@ -15,18 +15,18 @@
 - Does it remind me to take breaks too? Yes. Set a focus timer and, when a break is due, your buddy leads a short stretch, a 20-20-20 eye break or a breathing break. Reminders wait while you are on a call.
 
 ## Links
-- [Website](https://pixelbuddy.harshitkandoi.in/): overview, downloads, FAQ
+- [Website](https://breakpip.harshitkandoi.in/): overview, downloads, FAQ
 - [Chrome Web Store](https://chromewebstore.google.com/detail/pixel-buddy/ikggibbkgbebflafmlaihlmdpibpdggc): browser extension (also works in Microsoft Edge)
 - [GitHub Releases](https://github.com/Harshit-Kandoi/pixel-buddy/releases): Windows .exe, macOS .dmg (Apple silicon and Intel), Linux AppImage and .deb
 - [Source code and README](https://github.com/Harshit-Kandoi/pixel-buddy): MIT licensed
-- [Privacy policy](https://pixelbuddy.harshitkandoi.in/privacy.html)
+- [Privacy policy](https://breakpip.harshitkandoi.in/privacy.html)
 
 ## Guides
-- [Break reminder](https://pixelbuddy.harshitkandoi.in/break-reminder.html): free break reminder for Chrome and desktop
-- [Water reminder](https://pixelbuddy.harshitkandoi.in/water-reminder.html): interval reminders and one-tap logging
-- [The 20-20-20 rule](https://pixelbuddy.harshitkandoi.in/20-20-20-rule.html): eye-strain habit and a guided reminder
-- [Pomodoro break timer](https://pixelbuddy.harshitkandoi.in/pomodoro-break-timer.html): 25/5, 55/5, 90/10 presets
-- [Comparison with Stretchly, Workrave and others](https://pixelbuddy.harshitkandoi.in/alternatives.html)
+- [Break reminder](https://breakpip.harshitkandoi.in/break-reminder.html): free break reminder for Chrome and desktop
+- [Water reminder](https://breakpip.harshitkandoi.in/water-reminder.html): interval reminders and one-tap logging
+- [The 20-20-20 rule](https://breakpip.harshitkandoi.in/20-20-20-rule.html): eye-strain habit and a guided reminder
+- [Pomodoro break timer](https://breakpip.harshitkandoi.in/pomodoro-break-timer.html): 25/5, 55/5, 90/10 presets
+- [Comparison with Stretchly, Workrave and others](https://breakpip.harshitkandoi.in/alternatives.html)
 
 ## Notes
 - Desktop builds are not signed with a paid certificate yet; macOS and Windows show a one-time warning on first launch.

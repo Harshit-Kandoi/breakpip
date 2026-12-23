@@ -24,7 +24,7 @@ Where Breakpip stands, what's waiting on you (accounts and store dashboards), an
 - **Lighter extension**: no page restyling while the buddy floats, no page measuring on mouse moves, no frosted-glass blur in frames (measured: page style recalcs 6.6/s → 0, frame script time −35%).
 - **Feedback**: star rating, what you like, what could be better, a note and an optional email, in Settings on desktop and in the extension (Netlify Forms → `feedback`, fallback page `feedback.html`). Happy raters see the store review (desktop: GitHub star) first; nobody is steered away from it. The buddy asks "How am I doing?" once after a few breaks.
 - **Live status in Settings**: countdown, pause, reset, break now and + glass at the top, so timers stay visible with Always On Screen off.
-- **Website** (Netlify, pixelbuddy.harshitkandoi.in): downloads from the latest release, Add to Chrome, festival section, first-launch help for unsigned installers, and the uninstall survey (Netlify Forms → `uninstall`).
+- **Website** (Netlify, breakpip.harshitkandoi.in): downloads from the latest release, Add to Chrome, festival section, first-launch help for unsigned installers, and the uninstall survey (Netlify Forms → `uninstall`).
 - **Release pipeline**: every merge to main is tagged v1.x.y (main is never pushed to), installers are built, tested and published, the extension is dry-run and its zip attached. GitHub download outages fall back to a checksum-verified mirror. Forks don't deploy or release.
 - **Quality**: 117 unit tests, an end-to-end extension dry run (`npm run ext:test`), store screenshot rendering (`npm run ext:screenshots`), zero lint errors, and a Checks workflow on every pull request.
 
@@ -35,7 +35,7 @@ Where Breakpip stands, what's waiting on you (accounts and store dashboards), an
 - `[ ]` **Chrome Web Store privacy form**: the feedback card sends an optional email, so tick *Personally identifiable information* under Data usage, and add the `activeTab` justification (both in `extension/STORE_LISTING.md`) when uploading the next version.
 - `[ ]` **Check the Netlify `feedback` form** after the website deploys: Site configuration → Forms should list `feedback`. Send one test from Settings and turn on email notifications for new answers if you want them.
 - `[ ]` **Lock `main`**: in the "Protect Main Branch" ruleset, turn on *Require a pull request before merging* and *Require status checks to pass* → `checks`.
-- `[ ]` **Chrome Web Store**: upload the latest extension zip from GitHub Releases, paste the description and category from `extension/STORE_LISTING.md`, and upload the five screenshots in `extension/store-assets/`. Set the homepage to `https://pixelbuddy.harshitkandoi.in/` and the privacy policy to `https://pixelbuddy.harshitkandoi.in/privacy.html`.
+- `[ ]` **Chrome Web Store**: upload the latest extension zip from GitHub Releases, paste the description and category from `extension/STORE_LISTING.md`, and upload the five screenshots in `extension/store-assets/`. Set the homepage to `https://breakpip.harshitkandoi.in/` and the privacy policy to `https://breakpip.harshitkandoi.in/privacy.html`.
 - `[ ]` **Refresh the promo tiles** (440×280 and 1400×560); they still show only the classic green buddy.
 - `[ ]` **Hindi store listing**.
 - `[ ]` **Microsoft Edge Add-ons**: steps in `extension/STORE_LISTING.md`; then set `EDGE_ADDONS_URL` in `src/utils/links.ts`.

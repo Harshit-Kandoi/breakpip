@@ -61,7 +61,7 @@ When it's break time, your buddy leads you through a short routine and acts it o
 🔒 PRIVATE BY DESIGN
 No account, no analytics, no tracking. Your settings stay in your browser. It never reads the pages you visit. The optional feedback form in settings sends only what you choose to write, when you press Send.
 
-Free and open source (MIT). Also available as a desktop app for Windows, macOS, and Linux: https://pixelbuddy.harshitkandoi.in/
+Free and open source (MIT). Also available as a desktop app for Windows, macOS, and Linux: https://breakpip.harshitkandoi.in/
 
 Great for remote workers, developers, students, and anyone who forgets to look away from the screen.
 ```
@@ -74,7 +74,7 @@ Great for remote workers, developers, students, and anyone who forgets to look a
 
 The screenshots show the real app UI (zoomed 1.4× so it reads in store thumbnails) on an invented demo page, with a caption band. Regenerate them with `npm run ext:screenshots` (scenes in `store-assets/src/shots/`); the tiles are rendered from `store-assets/src/promo.html` (`?size=small` or `?size=marquee`).
 
-**Homepage URL:** https://pixelbuddy.harshitkandoi.in/ **Support URL:** https://github.com/Harshit-Kandoi/pixel-buddy/issues
+**Homepage URL:** https://breakpip.harshitkandoi.in/ **Support URL:** https://github.com/Harshit-Kandoi/pixel-buddy/issues
 
 ## Privacy practices
 
@@ -100,7 +100,7 @@ Breakpip shows a small companion on web pages that reminds the user to take brea
 
 **Data usage:** Check **Personally identifiable information** only: the optional feedback card in settings sends a star rating, picked options, a note, and an email address only if the user types one (for a reply), and only when the user presses Send. Nothing else is collected. Then certify all three statements: no selling of data, no use unrelated to the single purpose, and no use for creditworthiness or lending.
 
-**Privacy policy URL:** https://pixelbuddy.harshitkandoi.in/privacy.html (source: `website/dist/privacy.html`, published with the website).
+**Privacy policy URL:** https://breakpip.harshitkandoi.in/privacy.html (source: `website/dist/privacy.html`, published with the website).
 
 ## Listing
 
