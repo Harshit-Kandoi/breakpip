@@ -4,7 +4,9 @@
   # Netlify charges credits per build. Skip the build (exit 0) unless the website changed;
   # app releases and the release bot's version commits don't touch it. GitHub Pages
   # (.github/workflows/website.yml) publishes the same site for free.
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- website/ scripts/check-website.mjs netlify.toml"
+  # Production compares with the previous commit on main: the cached ref can be a preview build of the
+  # same files, which made Netlify cancel the real deploy after a merge.
+  ignore = "if [ \"$CONTEXT\" = production ]; then base=HEAD^; else base=$CACHED_COMMIT_REF; fi; git diff --quiet $base $COMMIT_REF -- website/ scripts/check-website.mjs netlify.toml"
 
 [build.environment]
   NPM_FLAGS = "--ignore-scripts"
