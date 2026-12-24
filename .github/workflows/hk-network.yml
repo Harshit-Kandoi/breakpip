@@ -1,7 +1,7 @@
 # HK network: keeps harshitkandoi.in in step with this repository.
 #
 # On pull requests that touch hk-lab.json it checks the manifest.
-# On every push to main it checks it again and pings the company page, which
+# When hk-lab.json changes on main it checks it again and pings the company page, which
 # re-reads hk-lab.json and this repository's activity within seconds.
 #
 # Setup (Settings -> Secrets and variables -> Actions):
@@ -15,6 +15,7 @@ name: HK network
 on:
   push:
     branches: [main]
+    paths: [hk-lab.json]
   pull_request:
     paths: [hk-lab.json]
 
