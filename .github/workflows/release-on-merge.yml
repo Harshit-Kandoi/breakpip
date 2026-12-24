@@ -1,5 +1,5 @@
 name: Release on merge
-# Every merge to main that changes the app or extension ships a new v1.x.y:
+# Started by hand (Actions > Release on merge > Run workflow). Merging does not release or build anything. Each run ships a new v1.x.y:
 #   1. tests, then pick the next version and tag the merged commit with it. Nothing is pushed
 #      to main, so main can be fully locked; the build jobs write the version into their own
 #      copy of package.json and the extension manifest,
@@ -9,14 +9,6 @@ name: Release on merge
 # [skip release] to a commit message to skip. Website and docs changes don't release
 # (the website deploys through its own workflow).
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "website/**"
-      - "docs/**"
-      - "**/*.md"
-      - "extension/store-assets/**"
-      - ".github/workflows/website.yml"
   workflow_dispatch:
     inputs:
       bump:
